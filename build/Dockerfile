@@ -58,6 +58,29 @@ RUN apt-get update && apt-get install -y \
       python3 python3-venv \
     && rm -rf /var/lib/apt/lists/*
 
+# ---------------------------------------------------------------------
+# LaTeX, for matplotlib's rcParams['text.usetex'] = True
+#
+#   texlive-latex-*       the LaTeX distribution matplotlib shells out to
+#   texlive-fonts-extra   provides newtx (a Times clone) for serif text
+#   dvipng, ghostscript   matplotlib converts LaTeX output with these
+#   cm-super              Type1 fonts; without it, usetex output is
+#                         bitmapped and looks poor in vector formats
+#   fonts-urw-base35      Nimbus Roman, metric-compatible with Times
+#   fonts-liberation      Liberation Serif, metric-compatible with
+#                         Times New Roman (for non-usetex plots)
+#
+# This adds roughly 1.5 GB to the image. Drop texlive-latex-extra and
+# texlive-fonts-extra if you need it smaller and can live without the
+# less common packages.
+# ---------------------------------------------------------------------
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+      texlive-fonts-recommended texlive-fonts-extra \
+      dvipng ghostscript cm-super \
+      fonts-urw-base35 fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+
 # The make.inc files hardcode /usr/lib/x86_64-linux-gnu/hdf5/serial.
 # On arm64 (Apple Silicon) that path is /usr/lib/aarch64-linux-gnu/...
 # Confirm inside the container with:
