@@ -1,4 +1,4 @@
-F90=
+F90=gfortran
 F90FLAGS= -O3
 
 #if you want to take advantage of openmp, set OPENMP=1
@@ -15,9 +15,9 @@ MODINC="-I ./"
 #it by yourself.
 #See README file for compiling HDF5
 
-HDF5DIR=
-HDF5INCS=-I$(HDF5DIR)/include
-HDF5LIBS=-L$(HDF5DIR)/lib -lhdf5 -lhdf5_fortran -lhdf5 -lz
+HDF5INCS=-I/usr/include/hdf5/serial
+HDF5INCS=-I/usr/include/hdf5/serial
+HDF5LIBS=-L/usr/lib/x86_64-linux-gnu/hdf5/serial /usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5hl_fortran.a /usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5_hl.a /usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5_fortran.a /usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5.a -Wl,-Bsymbolic-functions -Wl,-z,relro -lpthread -lsz -lz -ldl -lm -Wl,-rpath -Wl,/usr/lib/x86_64-linux-gnu/hdf5/serial
 
 #additional flag needed to include other's work, like Hempel's EOS or Timmes' Helmholtz EOS
 NUCLEI_HEMPEL = 0
