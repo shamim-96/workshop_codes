@@ -1,0 +1,126 @@
+================================================================================
+LICENSING OF THIS REPOSITORY
+================================================================================
+
+THIS REPOSITORY IS AN AGGREGATE. IT HAS NO SINGLE LICENCE.
+
+It collects several independent scientific codes, each written by different
+authors and each released under its own licence terms. The codes are not
+linked together, do not share source, and are built by separate toolchains.
+They are distributed side by side here for convenience only.
+
+Under the terms of the GNU General Public License, version 3, section 5, a
+compilation of a covered work with other separate and independent works, which
+are not by their nature extensions of the covered work and which are not
+combined with it so as to form a larger program, is an "aggregate", and the
+inclusion of a covered work in an aggregate does not cause the GPL to apply to
+the other parts of the aggregate.
+
+Accordingly:
+
+  * Each bundled code remains under the licence shipped in its own directory.
+  * No licence in this repository extends to any other component.
+  * Nothing here imposes further restrictions on any GPL-licensed component.
+
+The NOTICE file records, for each component, its origin, copyright holder,
+licence, and whether it has been modified here.
+
+
+--------------------------------------------------------------------------------
+IMPORTANT: THE COMPONENT LICENCES ARE MUTUALLY INCOMPATIBLE
+--------------------------------------------------------------------------------
+
+This repository contains code under THREE different licences:
+
+  * GNU General Public License v3.0 (GPL-3.0)
+        SpinningBlackHoles.jl, SpinningGalacticBlackHoles
+
+  * Creative Commons Attribution-NonCommercial-ShareAlike 3.0 US
+    (CC BY-NC-SA 3.0 US)
+        GR1D, NuLib
+
+  * MIT licence
+        FOORT
+
+MIT is permissive and combines freely with either of the others.
+
+GPL-3.0 and CC BY-NC-SA 3.0 US, however, CANNOT be combined into a single
+work. The GPL forbids the addition of further restrictions, and the
+NonCommercial clause of CC BY-NC-SA is such a restriction. The ShareAlike
+clause of CC BY-NC-SA likewise cannot be satisfied by GPL-licensed code.
+
+Keeping the codes as separate, independent programs is therefore not a
+stylistic choice but a licensing requirement. In particular:
+
+  DO NOT copy source from a GPL component (SpinningBlackHoles.jl,
+  SpinningGalacticBlackHoles) into a CC BY-NC-SA component (GR1D, NuLib),
+  or the reverse.
+
+  DO NOT link, statically or dynamically, a GPL component against a
+  CC BY-NC-SA component.
+
+  DO NOT create a single program that incorporates source from both.
+
+  FOORT (MIT) may be combined with either, but note that the result then
+  carries the other component's licence.
+
+Exchanging data between the codes through files is fine. Running them in
+sequence is fine. Analysing the output of one with a script that also handles
+the output of another is fine. Merging their source is not.
+
+
+--------------------------------------------------------------------------------
+ORIGINAL CONTENT OF THIS REPOSITORY
+--------------------------------------------------------------------------------
+
+The build infrastructure and teaching material original to this repository --
+the Dockerfile, README, helper scripts, and notebooks that do not derive from
+any bundled code -- are:
+
+    Copyright (c) 2026 Shamim Haque, <YOUR INSTITUTION>
+
+and are released under the MIT licence, reproduced below. This licence is
+compatible with every component licence present and imposes no restriction on
+any of them.
+
+    Permission is hereby granted, free of charge, to any person obtaining a
+    copy of this software and associated documentation files (the "Software"),
+    to deal in the Software without restriction, including without limitation
+    the rights to use, copy, modify, merge, publish, distribute, sublicense,
+    and/or sell copies of the Software, and to permit persons to whom the
+    Software is furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in
+    all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+    THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+    FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+    DEALINGS IN THE SOFTWARE.
+
+NOTE: modifications made to a bundled code are NOT covered by the above. A
+change to a GPL component is GPL. A change to a CC BY-NC-SA component is
+CC BY-NC-SA. Only genuinely new, independent files are MIT.
+
+
+--------------------------------------------------------------------------------
+IF YOU REDISTRIBUTE THIS REPOSITORY
+--------------------------------------------------------------------------------
+
+You must satisfy every component licence simultaneously. In practice:
+
+  * Keep each component's own LICENSE file in its directory.
+  * Keep the NOTICE file, which records modifications as both the GPL
+    (section 5a) and CC BY-NC-SA (attribution) require.
+  * Supply source for the GPL components, as GPL section 6 requires. Since
+    this repository is distributed in source form, that is already satisfied;
+    if you distribute compiled binaries or a container image, the
+    corresponding source must accompany them or be offered alongside.
+  * Observe the NonCommercial restriction on the CC BY-NC-SA components. Note
+    that this restriction applies ONLY to those components, and not to the
+    GPL components, which may be used commercially.
+
+================================================================================

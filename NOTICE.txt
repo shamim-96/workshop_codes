@@ -1,0 +1,215 @@
+================================================================================
+NOTICE -- components, provenance, licences and modifications
+================================================================================
+
+This repository is an aggregate of independent scientific codes. This file
+records, for each one, where it came from and what has been changed. It
+satisfies the attribution requirement of CC BY-NC-SA 3.0 US and the
+"prominent notices stating that you modified it, and giving a relevant date"
+requirement of GPL-3.0 section 5(a).
+
+Read the LICENSE file first. The component licences here are mutually
+incompatible and the codes must be kept separate.
+
+
+================================================================================
+1. COMPONENTS
+================================================================================
+
+--------------------------------------------------------------------------------
+GR1D
+--------------------------------------------------------------------------------
+    Path              : GR1D/
+    Upstream          : https://github.com/evanoconnor/GR1D
+    Commit            : <COMMIT HASH>
+    Retrieved         : <DATE>
+    Copyright         : Evan O'Connor and Christian Ott
+    Licence           : CC BY-NC-SA 3.0 US
+                        http://creativecommons.org/licenses/by-nc-sa/3.0/us
+    Licence file      : GR1D/LICENSE  (retained)
+    Language / build  : Fortran 90 / make, via src/make.inc
+    Modified here     : YES -- see section 2
+
+--------------------------------------------------------------------------------
+NuLib
+--------------------------------------------------------------------------------
+    Path              : NuLib/
+    Upstream          : https://github.com/evanoconnor/NuLib
+    Commit            : <COMMIT HASH>
+    Retrieved         : <DATE>
+    Copyright         : Evan O'Connor and Christian Ott
+    Licence           : CC BY-NC-SA 3.0 US
+                        http://creativecommons.org/licenses/by-nc-sa/3.0/us
+    Licence file      : NuLib/LICENSE  (retained)
+    Language / build  : Fortran 90 / make, via src/make.inc
+    Modified here     : build configuration only -- see section 2
+
+--------------------------------------------------------------------------------
+FOORT
+--------------------------------------------------------------------------------
+    Path              : FOORT/
+    Upstream          : https://github.com/drmayerson/FOORT
+    Commit            : <COMMIT HASH>
+    Retrieved         : <DATE>
+    Copyright         : 2023-present Daniel Mayerson
+    Licence           : MIT
+    Licence file      : FOORT/LICENSE  (retained)
+    Language / build  : C++ / CMake. Source in FOORT/src; the build places the
+                        executable in FOORT/bin. Clean with: rm -rf build
+    Modified here     : <YES / NO -- see section 2>
+
+--------------------------------------------------------------------------------
+SpinningBlackHoles.jl
+--------------------------------------------------------------------------------
+    Path              : <PATH, or "installed via Julia Pkg -- not vendored">
+    Upstream          : https://github.com/pgsfernandes/SpinningBlackHoles.jl
+    Commit            : <COMMIT HASH>
+    Retrieved         : <DATE>
+    Copyright         : Pedro G. S. Fernandes
+    Licence           : GPL-3.0
+    Licence file      : <PATH>  (retained)
+    Language / build  : Julia. A pseudospectral solver for stationary,
+                        axisymmetric black holes in modified gravity. Not in
+                        the official registry; installed from its repository
+                        URL via the Julia package manager.
+    Modified here     : <YES / NO>
+
+--------------------------------------------------------------------------------
+SpinningGalacticBlackHoles
+--------------------------------------------------------------------------------
+    Path              : <PATH>
+    Upstream          : https://github.com/pgsfernandes/SpinningGalacticBlackHoles
+    Commit            : <COMMIT HASH>
+    Retrieved         : <DATE>
+    Copyright         : Pedro G. S. Fernandes and Vitor Cardoso
+    Licence           : GPL-3.0
+    Licence file      : <PATH>  (retained)
+    Language / build  : <CONFIRM -- Julia?>
+    Modified here     : <YES / NO>
+
+
+================================================================================
+2. MODIFICATIONS MADE IN THIS REPOSITORY
+================================================================================
+
+GPL-3.0 section 5(a) requires that modified works carry prominent notices
+stating that they were modified, with a relevant date. CC BY-NC-SA 3.0
+requires that changes be indicated. Both are discharged here.
+
+NuLib/
+    src/make.inc                                    [modified <DATE>]
+        Build configuration for the container environment defined by the
+        Dockerfile in this repository: compiler selection and HDF5 / LAPACK
+        paths. No changes to physics or numerics.
+
+GR1D/
+    src/make.inc                                    [modified <DATE>]
+        Build configuration, as above.
+
+    parameters                                      [modified <DATE>]
+        Run-time parameters configured for the exercises in this repository.
+
+    <src/FILE.F90>                                  [modified <DATE>]
+        <One line: what was changed and why.>
+
+<OTHER COMPONENT>/
+    <FILE>                                          [modified <DATE>]
+        <What was changed and why.>
+
+To regenerate a precise list of differences for any component:
+
+    git clone <upstream url> /tmp/upstream
+    cd /tmp/upstream && git checkout <COMMIT HASH>
+    diff -r /tmp/upstream <component>/
+
+
+================================================================================
+3. ORIGINAL CONTENT OF THIS REPOSITORY
+================================================================================
+
+The following are new, independent works, not derived from any bundled code.
+They are Copyright 2026 Shamim Haque, <YOUR INSTITUTION>, and released under
+the MIT licence as set out in LICENSE.
+
+    Dockerfile              Container definition providing the Fortran, C++
+                            and Julia toolchains and the Python stack.
+    README.md               Build and usage instructions.
+    scripts/                Helper scripts (build, data retrieval, run setup).
+    notebooks/              Analysis notebooks.
+    .gitignore
+
+Files that modify a bundled code are NOT in this category; see section 2.
+
+
+================================================================================
+4. DATA NOT DISTRIBUTED HERE
+================================================================================
+
+Equation-of-state and neutrino-interaction tables are not included. Obtain
+them from https://stellarcollapse.org/ and consult that site for the terms
+and citation requirements attaching to each table.
+
+Other large data files are excluded via .gitignore and distributed separately.
+
+
+================================================================================
+5. CITATION
+================================================================================
+
+Published work using these codes should cite the references requested by their
+authors. At the time of writing these are understood to include:
+
+  GR1D
+      O'Connor, E. & Ott, C. D. (2010),
+      Classical and Quantum Gravity 27, 114103
+
+  GR1D v2 / NuLib
+      O'Connor, E. (2015),
+      The Astrophysical Journal Supplement Series 219, 24
+
+  SpinningBlackHoles.jl
+      Fernandes, P. G. S. & Mulryne, D. J.,
+      "A new approach and code for spinning black holes in modified gravity",
+      Classical and Quantum Gravity 40, 165001 (2023), arXiv:2212.07293
+
+  SpinningGalacticBlackHoles
+      Fernandes, P. G. S. & Cardoso, V.,
+      "Spinning black holes in astrophysical environments",
+      arXiv:2507.04389
+
+  FOORT
+      <CITATION REQUESTED BY UPSTREAM -- CONFIRM>
+      (MIT imposes no citation requirement, but academic practice does.)
+
+
+--------------------------------------------------------------------------------
+LICENCE SUMMARY
+--------------------------------------------------------------------------------
+
+    Component                     Licence                 Commercial use
+    ---------------------------------------------------------------------
+    GR1D                          CC BY-NC-SA 3.0 US      NO
+    NuLib                         CC BY-NC-SA 3.0 US      NO
+    FOORT                         MIT                     yes
+    SpinningBlackHoles.jl         GPL-3.0                 yes
+    SpinningGalacticBlackHoles    GPL-3.0                 yes
+    (this repo's own files)       MIT                     yes
+
+    GPL-3.0 and CC BY-NC-SA 3.0 US are mutually incompatible.
+    See LICENSE before combining any source across components.
+
+VERIFY this list against each upstream README before publication. Citation
+requests are revised from time to time.
+
+
+================================================================================
+6. CONTACT
+================================================================================
+
+This repository and its modifications:
+    Shamim Haque <<YOUR EMAIL>>
+
+Questions about any bundled code should be directed to its own authors via the
+upstream repository.
+
+================================================================================
