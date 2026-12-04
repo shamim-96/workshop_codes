@@ -1,9 +1,9 @@
 ####### Job parameters #######
-jobname		        =	"mytestjob"
+jobname		        =	"mytest"
 GR			=	1		# 1 for GR, 0 for Newtonian
-outdir			=	"Sly_1.4M_50m"		# output directory, must exist
+outdir			=	"/data/GR1D_data/Sly_1.4M_100m"		# output directory, must exist
 initial_data		=	"Collapse"	# "Sedov", "Shocktube", "OSC", "Collapse"
-profile_name		=	"Sly_1.4M.short"		# stellar profiles
+profile_name		=	"/data/GR1D_data/Sly_1.4M.short"		# stellar profiles
 WHW02profile		=	0		# 1 for WHW02/HW07/WW95 profile (adjust radius definition)
 profile_type		=	1		# 1: .short format
 gravity_active		=	1		# do we want gravity?
@@ -23,7 +23,7 @@ grid_custom_inner	=	9.6d4		# in custom2, size of first zone
 rmax_from_profile	=	0		# take rmax to be where rho=3.0d3g/cm^3
 rho_cut 		=	3.0d2		# density to cut profile at if rmax_from_profile = 1
 grid_rmax		=	20.0d6	# maximum radius, if rmax_from_profile = 0
-radial_zones		=	4000		# number of radial zones
+radial_zones		=	2000		# number of radial zones
 ghosts1		        =	4		# number of ghost cells
 
 
