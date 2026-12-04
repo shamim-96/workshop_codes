@@ -29,6 +29,9 @@
 #
 # Run simulations from /data so output lands on the host:
 #   cd /data/run01 && /codes/GR1D_og/GR1D
+#
+# Jupyter needs no flags; open the printed token URL on your own machine:
+#   jupyter notebook        (or: jupyter lab)
 ########################################################################
 
 FROM julia:1.11 AS julia
@@ -92,11 +95,30 @@ RUN julia -e 'using Pkg; \
       Pkg.precompile()'
 
 # ---------------------------------------------------------------------
-# Jupyter launchers
+# Jupyter configuration.
+#
+# Written into the image so that a bare `jupyter notebook` or
+# `jupyter lab` works as expected, with no flags to remember:
+#   ip = 0.0.0.0     listen on all interfaces, so -p 8888 can reach it
+#                    (the default, 127.0.0.1, is the CONTAINER's
+#                    loopback and is unreachable from the host)
+#   allow_root       the container runs as root; Jupyter otherwise
+#                    refuses to start
+#   open_browser     there is no browser in here
+#   root_dir         start the file tree at the mounted /data
 # ---------------------------------------------------------------------
-RUN printf '#!/bin/bash\nexec jupyter notebook --ip=0.0.0.0 --port=8888 --allow-root --no-browser --notebook-dir=/data "$@"\n' \
+RUN mkdir -p /root/.jupyter && printf '%s\n' \
+      "c.ServerApp.ip = '0.0.0.0'" \
+      "c.ServerApp.port = 8888" \
+      "c.ServerApp.allow_root = True" \
+      "c.ServerApp.open_browser = False" \
+      "c.ServerApp.root_dir = '/data'" \
+      > /root/.jupyter/jupyter_server_config.py
+
+# Short aliases, kept for convenience; equivalent to the bare commands.
+RUN printf '#!/bin/bash\nexec jupyter notebook "$@"\n' \
       > /usr/local/bin/start-notebook && chmod +x /usr/local/bin/start-notebook \
- && printf '#!/bin/bash\nexec jupyter lab --ip=0.0.0.0 --port=8888 --allow-root --no-browser --notebook-dir=/data "$@"\n' \
+ && printf '#!/bin/bash\nexec jupyter lab "$@"\n' \
       > /usr/local/bin/start-lab && chmod +x /usr/local/bin/start-lab
 
 WORKDIR /data
