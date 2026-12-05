@@ -155,11 +155,6 @@ RUN mkdir -p /root/.jupyter && printf '%s\n' \
       "c.ServerApp.root_dir = '/data'" \
       > /root/.jupyter/jupyter_server_config.py
 
-# Workshop helpers, loaded into every IPython/Jupyter session:
-#   %%writefile_fmt   — %%writefile with {variable} substitution
-#   run_tail()        — run a command showing only the last N lines
-COPY build/ipython_startup.py /root/.ipython/profile_default/startup/00-workshop.py
-
 # Short aliases, kept for convenience; equivalent to the bare commands.
 RUN printf '#!/bin/bash\nexec jupyter notebook "$@"\n' \
       > /usr/local/bin/start-notebook && chmod +x /usr/local/bin/start-notebook \
