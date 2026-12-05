@@ -128,7 +128,7 @@ function OneSolution(;WBC::Double64, rh::Double64, Mh::Double64, a0::Double64, s
             #In units MBH=1
             v=[rh,M,Mhalo,Mhguess,a0,χBH,Th,Ah,Ωh]
             verror=[Nx,Ny,δM,δk]
-            dirstring = @sprintf("../Galactic Solutions/j=%.3f, Mh=%.3f, a0=%.3f, Nx=%d, Ny=%d", abs(χBH), Mhalo, a0, Nx, Ny)
+            dirstring = @sprintf("/data/SBH_data/j=%.3f, Mh=%.3f, a0=%.3f, Nx=%d, Ny=%d", abs(χBH), Mhalo, a0, Nx, Ny)
             mkpath(dirstring)
             PrintData(string(dirstring,"/","f.dat"),f.a)
             PrintData(string(dirstring,"/","g.dat"),g.a)
@@ -185,7 +185,7 @@ function SolNoGuess()
     Mh=10.0
     rh=0.5
     WBC=0.01
-    @time OneSolution(WBC=WBC,rh=rh,Mh=Mh,a0=a0,spin=false,tol=1e-10,branch=1,ToPrint=false,ergosphere=false,light_ring=false,isco=false)
+    @time OneSolution(WBC=WBC,rh=rh,Mh=Mh,a0=a0,spin=false,tol=1e-10,branch=1,ToPrint=true,ergosphere=true,light_ring=true,isco=true)
 end
 
 SolNoGuess()
