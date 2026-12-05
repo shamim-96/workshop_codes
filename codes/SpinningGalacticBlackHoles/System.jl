@@ -7,7 +7,7 @@ using ChangePrecision, DoubleFloats
 
 #SMALL RESOLUTION TO PROVIDE AN EXAMPLE THAT RUNS QUICKLY
 #DEFINE RESOLUTION IN x
-global const Nx=100
+global const Nx=60
 #DEFINE RESOLUTION IN y
 global const Ny=4
 

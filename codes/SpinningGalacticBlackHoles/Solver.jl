@@ -1,6 +1,6 @@
 @changeprecision Double64 begin
 
-function OneSolution(;WBC::Double64, rh::Double64, Mh::Double64, a0::Double64, spin::Bool=true, tol::Double64=1e-11, guess=nothing, branch::Int64=1, ToPrint::Bool=true, ergosphere::Bool=false, light_ring::Bool=false, isco::Bool=false, petrov::Bool=false, sphericity::Bool=false, linvel::Bool=false)
+function OneSolution(;WBC::Double64, rh::Double64, Mh::Double64, a0::Double64, spin::Bool=true, tol::Double64=1e-11, guess=nothing, branch::Int64=1, ToPrint::Bool=false, ergosphere::Bool=false, light_ring::Bool=false, isco::Bool=false, petrov::Bool=false, sphericity::Bool=false, linvel::Bool=false)
     println()
     println("Solver initated with:")
 
@@ -173,25 +173,22 @@ end
 
 function SolGuess()
     rh, M, Mhalo, Mhguess, a0, χBH, Th, Ah, Ωh, guess = read_sol()
-	
-    #a0=100.0
-    #Mh=10.0
-    WBC = 0.0093 #1.01*Ωh*rh^2
 
-    @time OneSolution(WBC=WBC,rh=rh,Mh=Mhguess,a0=a0,spin=true,tol=1e-10,branch=1,ToPrint=true,ergosphere=true,light_ring=true,isco=true, guess=guess)
+    WBC = Ωh*rh^2
+
+    @time OneSolution(WBC=WBC,rh=rh,Mh=Mhguess,a0=a0,spin=false,tol=1e-10,branch=1,ToPrint=true,ergosphere=false,light_ring=false,isco=false, guess=guess)
 end
 
 function SolNoGuess()
     #USES KERR SOLUTION WITH SAME MASS AND SPIN AS INITIAL GUESS
-    a0=164.0
-    Mh=16.3
+    a0=100.0
+    Mh=10.0
     rh=0.5
-    WBC=0.03082
+    WBC=0.01
     @time OneSolution(WBC=WBC,rh=rh,Mh=Mh,a0=a0,spin=false,tol=1e-10,branch=1,ToPrint=true,ergosphere=true,light_ring=true,isco=true)
 end
 
-#SolNoGuess()
-SolGuess()
+SolNoGuess()
 
 end
 nothing
