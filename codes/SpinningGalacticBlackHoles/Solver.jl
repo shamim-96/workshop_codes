@@ -128,7 +128,7 @@ function OneSolution(;WBC::Double64, rh::Double64, Mh::Double64, a0::Double64, s
             #In units MBH=1
             v=[rh,M,Mhalo,Mhguess,a0,χBH,Th,Ah,Ωh]
             verror=[Nx,Ny,δM,δk]
-            dirstring = @sprintf("/data/galactic_solutions/j=%.3f, Mh=%.3f, a0=%.3f, Nx=%d, Ny=%d", abs(χBH), Mhalo, a0, Nx, Ny)
+            dirstring = @sprintf("/data/SBH_data/j=%.3f, Mh=%.3f, a0=%.3f, Nx=%d, Ny=%d", abs(χBH), Mhalo, a0, Nx, Ny)
             mkpath(dirstring)
             PrintData(string(dirstring,"/","f.dat"),f.a)
             PrintData(string(dirstring,"/","g.dat"),g.a)

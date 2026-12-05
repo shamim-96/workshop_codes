@@ -4,6 +4,10 @@
 #   FOORT                                     -- C++ / CMake
 #   SpinningBlackHoles.jl, SpinningGalacticBlackHoles  -- Julia
 #
+# Python stack: numpy, scipy, matplotlib (with LaTeX), pandas,
+# scikit-image, numba, h5py, jupyterlab + notebook.
+# Editors: vim, nano. Session multiplexer: tmux.
+#
 # This image provides the toolchains only. The codes are NOT compiled
 # here: participants build them during the session.
 #
@@ -51,7 +55,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 # ---------------------------------------------------------------------
 RUN apt-get update && apt-get install -y \
       gfortran g++ make cmake pkg-config \
-      git wget curl nano less tmux \
+      git wget curl vim nano less tmux \
       libhdf5-dev hdf5-tools \
       libaec-dev zlib1g-dev \
       liblapack-dev libblas-dev \
@@ -96,8 +100,11 @@ ENV HDF5_INC=/usr/include/hdf5/serial \
 RUN python3 -m venv /opt/venv
 ENV PATH=/opt/venv/bin:$PATH
 
+# Note two name mismatches: the package is `scikit-image` but imports as
+# `skimage`, and `pillow` imports as `PIL` (it arrives via matplotlib).
 RUN pip install --no-cache-dir \
-      numpy scipy matplotlib \
+      numpy scipy matplotlib pandas \
+      scikit-image \
       numba h5py \
       jupyterlab notebook ipywidgets
 
@@ -116,6 +123,16 @@ RUN julia -e 'using Pkg; \
                "DelimitedFiles", "Distributions", "NLsolve", "Roots", \
                "ChangePrecision", "DoubleFloats"]); \
       Pkg.precompile()'
+
+# IJulia: the Julia kernel for Jupyter, so .ipynb files can run Julia.
+#
+# JUPYTER must point at the venv's jupyter BEFORE IJulia is installed.
+# Left unset, IJulia installs a private Jupyter through Conda.jl and
+# registers the kernel there, where our Jupyter never looks -- the
+# notebook then opens with no kernel available.
+ENV JUPYTER=/opt/venv/bin/jupyter
+RUN julia -e 'using Pkg; Pkg.add("IJulia"); using IJulia' \
+ && jupyter kernelspec list
 
 # ---------------------------------------------------------------------
 # Jupyter configuration.
@@ -137,6 +154,11 @@ RUN mkdir -p /root/.jupyter && printf '%s\n' \
       "c.ServerApp.open_browser = False" \
       "c.ServerApp.root_dir = '/data'" \
       > /root/.jupyter/jupyter_server_config.py
+
+# Workshop helpers, loaded into every IPython/Jupyter session:
+#   %%writefile_fmt   — %%writefile with {variable} substitution
+#   run_tail()        — run a command showing only the last N lines
+COPY build/ipython_startup.py /root/.ipython/profile_default/startup/00-workshop.py
 
 # Short aliases, kept for convenience; equivalent to the bare commands.
 RUN printf '#!/bin/bash\nexec jupyter notebook "$@"\n' \
