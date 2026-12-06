@@ -71,7 +71,7 @@ def LoadFOORTRawData(
         FilePrefix + "_" + DiagType + Extension,
         skiprows=skiprows,
         header=None,
-        sep="\s+",
+        sep=r"\s+",
     )
     if len(data.columns) == 3:
         data.columns = ["x", "y", "diag1"]
@@ -96,7 +96,7 @@ def LoadFOORTRawData(
                 FilePrefix + "_" + DiagType + f"_{i}" + Extension,
                 skiprows=skiprows,
                 header=None,
-                sep="\s+",
+                sep=r"\s+",
             )
             if len(new_data.columns) == 3:
                 new_data.columns = ["x", "y", "diag1"]
