@@ -30,18 +30,17 @@ harder to repair than the original problem.
 
 Instead:
 
-1. **Email me** at <shamim.haque@iiap.res.in> with the subject line
-   **`Workshop setup — Windows`** (or `Linux`, or `MacOS`).
+**1. Email me** at [`shamim.haque@iiap.res.in`](mailto:shamim.haque@iiap.res.in) with the subject line
+**`Workshop setup — Windows`** (or `Linux`, or `MacOS`), and include:
 
-   Include:
-   - the **exact error message**, copied as text or as a screenshot
-   - the **command** you had just run
-   - your operating system and version
+- the **exact error message**, copied as text or as a screenshot
+- the **command** you had just run
+- your operating system and version
 
-2. **While you wait for my reply**, check
-   [**Troubleshooting**](#troubleshooting) at the end of this document. The
-   most common problems are listed there with their fixes, and yours may well
-   be one of them.
+**2. While you wait for my reply**, check
+[**Troubleshooting**](#troubleshooting) at the end of this document. The most
+common problems are listed there with their fixes, and yours may well be one of
+them.
 
 Please do this **well before the workshop**, not on the morning of it.
 
@@ -51,7 +50,9 @@ Please do this **well before the workshop**, not on the morning of it.
 
 ### 1. Install Git
 
-Download and run the installer from <https://git-scm.com/download/win>.
+Download and run the installer from:
+
+[`https://git-scm.com/download/win`](https://git-scm.com/download/win)
 
 Accept the defaults throughout. Then open **PowerShell** and check:
 
@@ -91,8 +92,9 @@ WSL version without errors.
 
 ### 5. Install Docker Desktop
 
-Download and run the installer from
-<https://docs.docker.com/desktop/setup/install/windows-install/>.
+Download and run the installer from:
+
+[`https://docs.docker.com/desktop/setup/install/windows-install/`](https://docs.docker.com/desktop/setup/install/windows-install/)
 
 After installing:
 
@@ -164,8 +166,9 @@ It should print a version number, e.g. `git version 2.43.0`.
 
 ### 2. Install Docker Desktop
 
-Download the **.deb package** from
-<https://docs.docker.com/desktop/setup/install/linux/ubuntu/>.
+Download the **.deb package** from:
+
+[`https://docs.docker.com/desktop/setup/install/linux/ubuntu/`](https://docs.docker.com/desktop/setup/install/linux/ubuntu/)
 
 **Double-click the downloaded file** to install it through your software centre,
 the same way you would any other application.
@@ -250,8 +253,9 @@ it, wait for it to finish, then run the command again.
 
 ### 2. Install Docker Desktop
 
-Download the installer from
-<https://docs.docker.com/desktop/setup/install/mac-install/>.
+Download the installer from:
+
+[`https://docs.docker.com/desktop/setup/install/mac-install/`](https://docs.docker.com/desktop/setup/install/mac-install/)
 
 **Take the right version for your Mac:**
 
@@ -366,38 +370,9 @@ cells are fast.
 If any notebook fails, note the error message and send it ahead of the session
 rather than arriving with it unresolved.
 
----
-
-# Shutting down
-
-When you are finished:
-
-1. Close the notebook browser tabs.
-2. In the terminal running Jupyter, press **Ctrl+C**, then **Ctrl+C** again (or
-   answer `y`) to stop the server.
-3. Type `exit` to leave the container. It stops cleanly.
-
----
-
-# Coming back later
-
-**Do not run `docker run` again.** That creates a second, empty container and
-you will lose your place. To return to the one you already have:
-
-```
-docker start -ai workshop
-jupyter notebook
-```
-
-Useful commands, all run on your own machine (not inside the container):
-
-| Command | What it does |
-|---|---|
-| `docker start -ai workshop` | resume the container |
-| `docker exec -it workshop bash` | open a second shell in it |
-| `docker ps` | list running containers |
-| `docker ps -a` | list all containers |
-| `docker stop workshop` | stop it from outside |
+When you have finished, see
+[**All Docker commands in a nutshell**](#all-docker-commands-in-a-nutshell) for
+how to shut down and how to pick up again next time.
 
 ---
 
@@ -506,6 +481,109 @@ docker system df
 The image is around 8 GB. If you are short of space,
 `docker builder prune -a` reclaims the build cache — at the cost of a slow
 rebuild next time.
+
+---
+
+# All Docker commands in a nutshell
+
+Everything you need, in one place. **Run all of these in your own terminal**
+(PowerShell on Windows, Terminal on Linux and MacOS) — *not* inside the
+container.
+
+Throughout, `workshop:dev` is the **image** (built once) and `workshop` is the
+**container** (your working copy of it).
+
+## Everyday use
+
+| Command | What it does |
+|---|---|
+| `docker start -ai workshop` | resume your container and get a shell |
+| `docker exec -it workshop bash` | open an extra shell in a running container |
+| `docker stop workshop` | stop it from another terminal |
+| `docker ps` | list running containers |
+| `docker ps -a` | list all containers, running or not |
+| `docker images` | list images |
+| `docker system df` | see how much disk Docker is using |
+
+## Shutting down
+
+1. Close the notebook browser tabs.
+2. In the terminal running Jupyter, press **Ctrl+C**, then **Ctrl+C** again (or
+   answer `y`) to stop the server.
+3. Type `exit` to leave the container. It stops cleanly.
+
+## Coming back later
+
+**Do not run `docker run` again.** That creates a second, empty container and
+you will lose your place. Instead:
+
+```
+cd Desktop/workshop_codes
+docker start -ai workshop
+jupyter notebook
+```
+
+Then open the printed `127.0.0.1` URL as before. The token is new each time.
+
+## The full first-time sequence, for reference
+
+These are the commands from the platform sections above, collected together.
+You should not need them again unless you are starting from scratch.
+
+**Windows (PowerShell):**
+
+```powershell
+cd Desktop
+git clone --depth=1 https://github.com/shamim-96/workshop_codes.git
+cd workshop_codes
+docker build -t workshop:dev -f build/Dockerfile .
+docker run -it --name workshop -v "${PWD}/codes:/codes" -v "${PWD}/data:/data" -p 8888:8888 workshop:dev
+jupyter notebook
+```
+
+**Linux and MacOS (terminal):**
+
+```bash
+cd ~/Desktop
+git clone --depth=1 https://github.com/shamim-96/workshop_codes.git
+cd workshop_codes
+docker build -t workshop:dev -f build/Dockerfile .
+docker run -it --name workshop -v "$PWD/codes":/codes -v "$PWD/data":/data -p 8888:8888 workshop:dev
+jupyter notebook
+```
+
+The only difference is how the two shells write the current directory.
+
+## Starting over
+
+If your container is in a state you cannot recover from:
+
+```
+docker rm -f workshop
+```
+
+then run the `docker run ...` line again from inside `workshop_codes`.
+
+**Nothing in `codes/` or `data/` is lost** — those are folders on your own disk,
+and Docker neither owns nor deletes them. You only lose anything you installed
+by hand inside the container.
+
+## Reclaiming disk space
+
+```
+docker system df          # what is using space
+docker builder prune      # remove unused build cache
+docker image prune        # remove untagged images
+```
+
+To remove everything and start completely fresh — note this means a full
+rebuild, 20–40 minutes:
+
+```
+docker rm -f workshop       # delete the container
+docker rmi workshop:dev     # delete the image
+docker builder prune -a     # delete all cached build layers
+```
 
 ---
 
