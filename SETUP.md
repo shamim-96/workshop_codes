@@ -31,7 +31,7 @@ harder to repair than the original problem.
 Instead:
 
 **1. Email me** at [`shamim.haque@iiap.res.in`](mailto:shamim.haque@iiap.res.in) with the subject line
-**`Workshop setup — Windows`** (or `Linux`, or `MacOS`), and include:
+**`Docker setup — Windows`** (or `Linux`, or `MacOS`), and include:
 
 - the **exact error message**, copied as text or as a screenshot
 - the **command** you had just run
