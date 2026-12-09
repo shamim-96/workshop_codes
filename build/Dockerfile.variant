@@ -150,7 +150,7 @@ ENV PATH=/opt/venv/bin:$PATH
 # and pip resolves each RUN separately. Installing them first means any
 # version negotiation happens before the rest is downloaded, rather than
 # forcing a numpy re-download at the end.
-ENV PIP_DEFAULT_TIMEOUT=120 \
+ENV PIP_DEFAULT_TIMEOUT=300 \
     PIP_RETRIES=10
 
 RUN pip install --no-cache-dir numpy
