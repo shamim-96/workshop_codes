@@ -1,26 +1,20 @@
-F90=gfortran
-F90FLAGS= -O3
+F90      = gfortran
+F90FLAGS = -g -O3 -fopenmp
+LDFLAGS  = -g -O3 -fopenmp
+MODINC   = "-I ./"
 
-#if you want to take advantage of openmp, set OPENMP=1
-OPENMP=0
+MULTIARCH = $(shell gcc -print-multiarch 2>/dev/null)
+ifeq ($(strip $(MULTIARCH)),)
+  MULTIARCH = $(shell uname -m)-linux-gnu
+endif
 
-#if you want to take advantage of mpi, set MPI=1
-#mpif90 must be in your PATH (openmpi)
-MPI = 0
+HDF5DIR = /usr/lib/$(MULTIARCH)/hdf5/serial
+HDF5INCS = -I/usr/include/hdf5/serial
+HDF5LIBS = -L$(HDF5DIR) $(HDF5DIR)/libhdf5hl_fortran.a $(HDF5DIR)/libhdf5_hl.a $(HDF5DIR)/libhdf5_fortran.a $(HDF5DIR)/libhdf5.a -Wl,-Bsymbolic-functions -Wl,-z,relro -lpthread -lsz -lz -ldl -lm -Wl,-rpath -Wl,$(HDF5DIR)
 
-MODINC="-I ./"
+LAPACKLIBS = -L/usr/lib/$(MULTIARCH)/lapack -llapack -lblas
 
-#You must have a HDF5 version installed with
-#the _same_ compiler, this often means compiling
-#it by yourself.
-#See README file for compiling HDF5
-
-HDF5INCS=-I/usr/include/hdf5/serial
-HDF5INCS=-I/usr/include/hdf5/serial
-HDF5LIBS=-L/usr/lib/x86_64-linux-gnu/hdf5/serial /usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5hl_fortran.a /usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5_hl.a /usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5_fortran.a /usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5.a -Wl,-Bsymbolic-functions -Wl,-z,relro -lpthread -lsz -lz -ldl -lm -Wl,-rpath -Wl,/usr/lib/x86_64-linux-gnu/hdf5/serial
-
-#additional flag needed to include other's work, like Hempel's EOS or Timmes' Helmholtz EOS
-NUCLEI_HEMPEL = 0
-HELMHOLTZ_EOS = 0
-WEAK_RATES = 0
-DEBUG = 0
+HAVE_NUC_EOS  = 1
+HAVE_RESTART  = 1
+HAVE_LEAK_ROS = 0
+HAVE_LAPACK   = 1
