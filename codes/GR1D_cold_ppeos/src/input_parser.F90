@@ -69,9 +69,10 @@ subroutine input_parser
      call get_logical_parameter('small_output',small_output)
      call get_logical_parameter('dynamic_output_control',&
           dynamic_output_control)
-     if (.not.dynamic_output_control) then
-        stop "Collapse should have dynamic control"
-     endif
+! NS stability test: uniform output cadence wanted, bounce detection not needed. Re-enable both for supernova collapse runs.
+!     if (.not.dynamic_output_control) then
+!        stop "Collapse should have dynamic control"
+!     endif
   endif
   call get_double_parameter('dtout',dtout0)
   dtout = dtout0
