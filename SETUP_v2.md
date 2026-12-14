@@ -101,8 +101,11 @@ Type this on **one line**. Your prompt changes to something like
 ## 7. Start Jupyter
 
 ```bash
-jupyter notebook
+jupyter notebook --ServerApp.root_dir=/
 ```
+
+The `--ServerApp.root_dir=/` part is what lets you see **both** `codes` and
+`data` from inside the notebook. Without it, only `data` is visible.
 
 A page of startup messages appears. Among them is a line of this shape:
 
@@ -122,7 +125,8 @@ you use. WSL forwards `localhost` automatically, so this works without any extra
 setup. A new token is generated every time you start Jupyter, so copy it fresh
 each session rather than bookmarking it.
 
-You should now see a file browser listing `GR1D_data` and `FOORT_data`.
+You should now see a file browser listing `codes` and `data`. The notebooks are
+in `/data/GR1D_data` and `/data/FOORT_data`.
 
 ---
 
@@ -131,8 +135,8 @@ You should now see a file browser listing `GR1D_data` and `FOORT_data`.
 A successful build does not guarantee everything runs. Please open these two
 notebooks and run the cells in order:
 
-1. **`GR1D_data/GR1D.ipynb`** — stop at the heading `<- additional analysis ahead ->`
-2. **`FOORT_data/FOORT.ipynb`** — run all cells
+1. **`/data/GR1D_data/GR1D.ipynb`** — stop at the heading `<- additional analysis ahead ->`
+2. **`/data/FOORT_data/FOORT.ipynb`** — run all cells
 
 Run cells with **Shift+Enter**, or Run → Run All Cells.
 
@@ -180,7 +184,7 @@ sudo chown -R $USER:$USER ~/workshop_codes/data
 | Command | What it does |
 |---|---|
 | `docker start -ai workshop` | resume your container and get a prompt inside it |
-| `jupyter notebook` | start Jupyter, once inside |
+| `jupyter notebook --ServerApp.root_dir=/` | start Jupyter, once inside |
 | `exit` | leave the container (it stops, nothing is lost) |
 | `docker ps -a` | list your containers |
 

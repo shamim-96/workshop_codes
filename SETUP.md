@@ -31,7 +31,7 @@ harder to repair than the original problem.
 Instead:
 
 **1. Email me** at [`shamim.haque@iiap.res.in`](mailto:shamim.haque@iiap.res.in) with the subject line
-**`Docker setup — Windows`** (or `Linux`, or `MacOS`), and include:
+**`Workshop setup — Windows`** (or `Linux`, or `MacOS`), and include:
 
 - the **exact error message**, copied as text or as a screenshot
 - the **command** you had just run
@@ -107,6 +107,11 @@ Docker Desktop must be **running** whenever you use the workshop container. You
 do not need to interact with its window again — everything happens in
 PowerShell.
 
+**If Docker Desktop will not install** — your Windows version is too old, or
+your processor is not supported — see
+[**If Docker Desktop will not install**](#if-docker-desktop-will-not-install)
+near the end of this document. You can use Docker Engine instead and carry on.
+
 ### 6. Clone and build
 
 Open **PowerShell** and run these one at a time:
@@ -137,7 +142,7 @@ Type this on **one line**. Your prompt changes to something like
 ### 8. Start Jupyter
 
 ```bash
-jupyter notebook
+jupyter notebook --ServerApp.root_dir=/
 ```
 
 Then continue at [**Open the notebook**](#open-the-notebook) below.
@@ -179,6 +184,11 @@ If that does not work, install it from the terminal instead:
 cd ~/Downloads
 sudo apt install -y ./docker-desktop-*-amd64.deb
 ```
+
+**If you are on Ubuntu 22.04**, Docker Desktop will not install — it needs
+24.04 or newer. See
+[**If Docker Desktop will not install**](#if-docker-desktop-will-not-install)
+near the end of this document and use Docker Engine instead.
 
 ### 3. Open Docker Desktop
 
@@ -226,7 +236,7 @@ Type this on **one line**. Your prompt changes to something like
 ### 6. Start Jupyter
 
 ```bash
-jupyter notebook
+jupyter notebook --ServerApp.root_dir=/
 ```
 
 Then continue at [**Open the notebook**](#open-the-notebook) below.
@@ -314,7 +324,7 @@ Type this on **one line**. Your prompt changes to something like
 ### 6. Start Jupyter
 
 ```bash
-jupyter notebook
+jupyter notebook --ServerApp.root_dir=/
 ```
 
 Then continue at [**Open the notebook**](#open-the-notebook) below.
@@ -345,8 +355,8 @@ Chrome, Firefox, Edge, Safari.
 A new token is generated every time you start Jupyter, so copy it fresh each
 session rather than bookmarking it.
 
-You should now see a file browser listing `GR1D_data`, `FOORT_data` and
-`SBH_data`.
+You should now see a file browser listing `codes` and `data`. The notebooks
+are in `/data/GR1D_data`, `/data/FOORT_data` and `/data/SBH_data`.
 
 ---
 
@@ -356,10 +366,10 @@ Before the workshop, please run these three notebooks and confirm they complete
 without errors. **This is the part that matters** — a successful build does not
 guarantee everything runs.
 
-1. **`GR1D_data/GR1D.ipynb`** — run the cells in order, stopping at the heading
+1. **`/data/GR1D_data/GR1D.ipynb`** — run the cells in order, stopping at the heading
    `<- additional analysis ahead ->`.
-2. **`FOORT_data/FOORT.ipynb`** — run all cells.
-3. **`SBH_data/SBH.ipynb`** — run all cells.
+2. **`/data/FOORT_data/FOORT.ipynb`** — run all cells.
+3. **`/data/SBH_data/SBH.ipynb`** — run all cells.
 
 Run cells with **Shift+Enter**, or use Run → Run All Cells.
 
@@ -484,6 +494,151 @@ rebuild next time.
 
 ---
 
+---
+
+# If Docker Desktop will not install
+
+Docker Desktop is only a graphical wrapper around Docker. This guide never uses
+its window — every command is typed in a terminal. So if it refuses to install
+on your machine, install **Docker Engine** instead and carry on normally.
+
+Two situations where this comes up:
+
+- **Windows** that is too old for Docker Desktop, or a processor it does not support
+- **Ubuntu 22.04**, which Docker Desktop no longer supports (Docker Engine still does)
+
+On **MacOS** there is no equivalent — if Docker Desktop will not install there,
+email me instead.
+
+## Windows: Docker Engine inside WSL
+
+You need WSL working first, which is steps 2 to 4 of the Windows section. Once
+`wsl --version` reports a version, **skip step 5** and do this instead.
+
+Open your **Ubuntu** window from the Start menu — **not PowerShell** — and run:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] \
+https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io \
+     docker-buildx-plugin docker-compose-plugin
+sudo usermod -aG docker $USER
+```
+
+Now tell WSL to start services, which it does not do by default:
+
+```bash
+sudo tee /etc/wsl.conf > /dev/null <<'EOF'
+[boot]
+systemd=true
+EOF
+```
+
+Then, in **PowerShell**:
+
+```powershell
+wsl --shutdown
+```
+
+Reopen **Ubuntu** and check it worked:
+
+```bash
+sudo systemctl enable --now docker
+docker run hello-world
+```
+
+If `hello-world` prints its greeting, you are ready. That is the equivalent of
+the whale icon appearing in the system tray.
+
+### Where you rejoin
+
+**Continue from step 6, Clone and build**, with two changes:
+
+1. Type everything in the **Ubuntu window**, not PowerShell, for the rest of
+   this guide.
+2. In step 6, use `cd ~` in place of `cd Desktop`.
+
+So step 6 becomes:
+
+```bash
+cd ~
+git clone --depth=1 https://github.com/shamim-96/workshop_codes.git
+cd workshop_codes
+docker build -t workshop:dev -f build/Dockerfile .
+```
+
+**Everything from step 7 onwards is exactly as written** — the `docker run`
+line, the Jupyter token link, all of it. The only rule is that it goes in the
+Ubuntu window.
+
+Two things to know:
+
+- **Keep the repository in your Linux home directory**, which `cd ~` does. Do
+  not put it under `/mnt/c/`. Files on the Windows side are reached through a
+  translation layer and compiling there is several times slower.
+- **Jupyter opens in your normal Windows browser.** WSL forwards `localhost`
+  automatically, so the `localhost:8888` link with the token works in Edge or
+  Chrome as usual.
+
+## Linux: Docker Engine instead of Docker Desktop
+
+Check your version first:
+
+```bash
+lsb_release -rs
+```
+
+If it reports **22.04**, Docker Desktop will not install. Use Docker Engine —
+**skip steps 2 and 3** of the Linux section and do this instead:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] \
+https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io \
+     docker-buildx-plugin docker-compose-plugin
+sudo usermod -aG docker $USER
+```
+
+Then **log out and log back in**. This is required, not optional — it is what
+lets you run `docker` without `sudo`. Check it worked:
+
+```bash
+docker run hello-world
+```
+
+### Where you rejoin
+
+**Continue from step 4, Clone and build**, exactly as written. There is no
+Docker Desktop window to leave running; the Docker service starts with your
+machine.
+
+## One difference to be aware of
+
+With Docker Engine rather than Docker Desktop, files the container writes into
+`data/` end up owned by `root` on your own machine. This is harmless as long as
+you edit files **inside** the container or through Jupyter, which is what the
+workshop does anyway.
+
+If you ever need to edit or delete them from outside, run:
+
+```bash
+sudo chown -R $USER:$USER data/
+```
+
 # All Docker commands in a nutshell
 
 Everything you need, in one place. **Run all of these in your own terminal**
@@ -520,7 +675,7 @@ you will lose your place. Instead:
 ```
 cd Desktop/workshop_codes
 docker start -ai workshop
-jupyter notebook
+jupyter notebook --ServerApp.root_dir=/
 ```
 
 Then open the printed `127.0.0.1` URL as before. The token is new each time.
@@ -538,7 +693,7 @@ git clone --depth=1 https://github.com/shamim-96/workshop_codes.git
 cd workshop_codes
 docker build -t workshop:dev -f build/Dockerfile .
 docker run -it --name workshop -v "${PWD}/codes:/codes" -v "${PWD}/data:/data" -p 8888:8888 workshop:dev
-jupyter notebook
+jupyter notebook --ServerApp.root_dir=/
 ```
 
 **Linux and MacOS (terminal):**
@@ -549,7 +704,7 @@ git clone --depth=1 https://github.com/shamim-96/workshop_codes.git
 cd workshop_codes
 docker build -t workshop:dev -f build/Dockerfile .
 docker run -it --name workshop -v "$PWD/codes":/codes -v "$PWD/data":/data -p 8888:8888 workshop:dev
-jupyter notebook
+jupyter notebook --ServerApp.root_dir=/
 ```
 
 The only difference is how the two shells write the current directory.
